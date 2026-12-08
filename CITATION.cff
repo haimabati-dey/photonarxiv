@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use PhotonArxiv or its reproducible simulation templates, please cite it as below."
+title: "PhotonArxiv: Community-Operated Repository for FDTD and Nanophotonics Research"
+type: dataset
+abstract: "A zero-cost, community-curated open-science repository for FDTD, numerical electromagnetics, and nanophotonics simulation artifacts built on GitHub, Zenodo, and ORCID."
+authors:
+  - name: "PhotonArxiv Community Maintainers"
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-12-08
+keywords:
+  - fdtd
+  - nanophotonics
+  - computational-electromagnetics
+  - open-science
+  - reproducibility
