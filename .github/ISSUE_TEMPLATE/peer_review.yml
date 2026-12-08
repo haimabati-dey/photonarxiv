@@ -1,0 +1,46 @@
+name: Community Peer Review
+description: Submit a structured open peer review for a pending PhotonArxiv Pull Request.
+title: "[Peer Review]: PR #<number> — <Submission Title>"
+labels: ["under-review"]
+body:
+  - type: input
+    id: pr_number
+    attributes:
+      label: Pull Request Number
+      placeholder: "#2"
+    validations:
+      required: true
+  - type: input
+    id: reviewer_orcid
+    attributes:
+      label: Reviewer Name & ORCID (Optional)
+      placeholder: "James Clerk Maxwell — https://orcid.org/0000-0000-0000-0003"
+    validations:
+      required: false
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Electromagnetics & Reproducibility Verification
+      options:
+        - label: Numerical Setup — Grid resolution, Courant stability, PML/periodic boundaries, and material dispersion are clearly specified.
+        - label: Reproducibility — Scripts run cleanly and reproduce the reported spectra, field profiles, or convergence metrics.
+        - label: Metadata & Licensing — metadata.yml, README.md, and LICENSE are present and accurate.
+        - label: Attribution — Prior photonics literature and solver software are properly cited.
+  - type: dropdown
+    id: recommendation
+    attributes:
+      label: Recommendation
+      options:
+        - Accept as-is
+        - Accept with minor revisions
+        - Major revisions required
+        - Out of scope / Cannot verify
+    validations:
+      required: true
+  - type: textarea
+    id: comments
+    attributes:
+      label: Detailed Review Comments
+      description: Provide constructive feedback on numerical accuracy, convergence, clarity, and reproducibility.
+    validations:
+      required: true

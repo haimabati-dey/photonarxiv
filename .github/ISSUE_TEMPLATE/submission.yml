@@ -1,0 +1,80 @@
+name: PhotonArxiv Submission Intake
+description: Propose an FDTD, numerical electromagnetics, or nanophotonics artifact for community review.
+title: "[Submission]: <Short Descriptive Title>"
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to **PhotonArxiv**! Complete this intake form first. Once triaged, open a Pull Request adding your files under `submissions/<year>-<slug>/`.
+  - type: input
+    id: title
+    attributes:
+      label: Submission Title
+      placeholder: "3D FDTD Grid-Convergence Benchmark for Silicon Nitride Directional Couplers"
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Proposed Directory Slug
+      description: Lowercase year and hyphenated short name (e.g., 2026-sin-coupler-fdtd).
+      placeholder: "2026-sin-coupler-fdtd"
+    validations:
+      required: true
+  - type: textarea
+    id: authors
+    attributes:
+      label: Authors & ORCID iDs
+      description: List each author with affiliation and ORCID URL.
+      placeholder: |
+        - Ada Lovelace (Photonics Simulation Lab) — https://orcid.org/0000-0000-0000-0001
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Research Domain
+      options:
+        - FDTD / Time-Domain Electromagnetics
+        - Nanophotonics & Metasurfaces
+        - Integrated Photonics & Waveguides
+        - Frequency-Domain / Modal Solvers (FEM, RCWA, FMM)
+        - Inverse Design & Photonics Datasets
+    validations:
+      required: true
+  - type: input
+    id: solver
+    attributes:
+      label: Solver / Numerical Method
+      description: Specify the solver package and version (e.g., Meep 1.29, openEMS, Tidy3D, custom 1D/2D/3D FDTD).
+      placeholder: "Python 1D/3D Yee-grid FDTD (reference implementation)"
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: Open License
+      options:
+        - CC-BY-4.0
+        - CC0-1.0
+        - MIT
+        - Apache-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Abstract & Numerical Setup Summary
+      description: Summarize the physical system, boundary conditions (PML/periodic), mesh resolution, and reproduction steps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      options:
+        - label: My submission folder will include README.md, metadata.yml, and LICENSE.
+          required: true
+        - label: Simulation parameters (resolution, boundaries, material indices) are documented for independent reproduction.
+          required: true
