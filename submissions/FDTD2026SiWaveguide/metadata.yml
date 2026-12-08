@@ -1,0 +1,22 @@
+title: "1D FDTD Bragg Reflector & Silicon Waveguide Effective Index Benchmark"
+authors:
+  - name: "Ada Lovelace"
+    orcid: "0000-0000-0000-0001"
+    affiliation: "Photonics Simulation Lab"
+  - name: "James Clerk Maxwell"
+    orcid: "0000-0000-0000-0002"
+    affiliation: "Computational Electromagnetics Group"
+date: "2026-12-08"
+domain: "FDTD / Time-Domain Electromagnetics"
+solver: "Standalone Python 1D Yee-Grid FDTD"
+license: "CC-BY-4.0"
+keywords:
+  - fdtd
+  - nanophotonics
+  - bragg-reflector
+  - silicon-photonics
+  - benchmark
+abstract: >
+  A reference PhotonArxiv submission implementing a self-contained 1D Yee-grid FDTD
+  simulation of a 1550 nm Si/SiO2 Distributed Bragg Reflector paired with analytical
+  transfer-matrix reflectance benchmark data.
