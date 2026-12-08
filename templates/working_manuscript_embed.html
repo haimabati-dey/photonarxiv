@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working Manuscript Tab Snippet &mdash; haimabati-dey.github.io/publications.html</title>
+  <style>
+    /* Clean standalone styling — adapts smoothly inside your existing publications.html */
+    .wm-wrapper {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+    }
+    .wm-tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .wm-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      margin-bottom: -2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .wm-tab-btn:hover { color: #1d4ed8; }
+    .wm-tab-btn.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+    .wm-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .wm-header-bar h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .wm-repo-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    .wm-repo-link:hover { text-decoration: underline; }
+    .wm-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .wm-meta {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 0.3rem;
+    }
+    .wm-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+    .wm-title {
+      margin: 0.2rem 0 0.35rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .wm-title a {
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .wm-title a:hover { color: #1d4ed8; }
+    .wm-authors {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0.45rem;
+    }
+    .wm-abstract {
+      font-size: 0.88rem;
+      color: #475569;
+      margin: 0 0 0.7rem;
+    }
+    .wm-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .wm-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .wm-pill.primary {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .wm-pill.pdf {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================================
+     HOW TO ADD THIS "WORKING MANUSCRIPT" TAB TO YOUR HOMEPAGE
+     File to edit: publications.html in your haimabati-dey.github.io repo
+     1. Copy the <button class="wm-tab-btn" ...> into your navigation/tab bar
+        (or keep the standalone tab bar below).
+     2. Copy the <section id="working-manuscript" ...> and <script> block
+        into your publications.html page.
+     3. Whenever you add a manuscript to photonarxiv/submissions/, it
+        automatically appears here without editing publications.html again!
+     ===================================================================== -->
+
+<div class="wm-wrapper">
+  <!-- Navigation Tab Button -->
+  <nav class="wm-tab-bar" aria-label="Publication Categories">
+    <button type="button" class="wm-tab-btn active" onclick="openPubTab(event, 'working-manuscript')">
+      Working Manuscript
+    </button>
+    <!-- You can wire your existing "Journal Articles" / "Conference Papers" buttons to openPubTab() too -->
+  </nav>
+
+  <!-- Working Manuscript Tab Panel -->
+  <section id="working-manuscript" class="wm-tab-panel">
+    <div class="wm-header-bar">
+      <h2>Working Manuscripts &amp; Reproducible FDTD Preprints</h2>
+      <a class="wm-repo-link" href="https://haimabati-dey.github.io/photonarxiv/" target="_blank" rel="noopener">
+        View Full PhotonArxiv Repository &rarr;
+      </a>
+    </div>
+
+    <div id="photonarxiv-manuscript-list">
+      <p style="color:#64748b; font-size:0.92rem;">Loading working manuscripts from PhotonArxiv...</p>
+    </div>
+
+    <!-- Static fallback shown if JavaScript is disabled -->
+    <noscript>
+      <div class="wm-item">
+        <div class="wm-meta"><span class="wm-badge">Working Manuscript</span> 2026 &bull; FDTD / Time-Domain Electromagnetics</div>
+        <div class="wm-title">
+          <a href="https://haimabati-dey.github.io/photonarxiv/papers/2026-si-waveguide-mode-fdtd/index.html" target="_blank" rel="noopener">
+            1D FDTD Bragg Reflector &amp; Silicon Waveguide Effective Index Benchmark
+          </a>
+        </div>
+        <div class="wm-links">
+          <a class="wm-pill primary" href="https://haimabati-dey.github.io/photonarxiv/papers/2026-si-waveguide-mode-fdtd/index.html" target="_blank" rel="noopener">HTML Reader &amp; Reviews</a>
+          <a class="wm-pill" href="https://github.com/haimabati-dey/photonarxiv/tree/main/submissions/2026-si-waveguide-mode-fdtd" target="_blank" rel="noopener">Simulation Code &amp; Data</a>
+        </div>
+      </div>
+    </noscript>
+  </section>
+</div>
+
+<script>
+  function openPubTab(evt, panelId) {
+    var panels = document.querySelectorAll(".wm-tab-panel");
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].style.display = "none";
+    }
+    var buttons = document.querySelectorAll(".wm-tab-btn");
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.remove("active");
+    }
+    var target = document.getElementById(panelId);
+    if (target) target.style.display = "block";
+    if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
+  }
+
+  (async function loadWorkingManuscripts() {
+    const container = document.getElementById("photonarxiv-manuscript-list");
+    const feedUrl = "https://haimabati-dey.github.io/photonarxiv/manuscripts.json";
+    try {
+      const resp = await fetch(feedUrl, { cache: "no-store" });
+      if (!resp.ok) throw new Error("Feed not yet deployed");
+      const items = await resp.json();
+      if (!Array.isArray(items) || items.length === 0) {
+        container.innerHTML = "<p>No working manuscripts listed yet. Visit <a href='https://haimabati-dey.github.io/photonarxiv/'>PhotonArxiv</a>.</p>";
+        return;
+      }
+      container.innerHTML = items.map(function (item) {
+        const pdfLink = item.pdf_url
+          ? `<a class="wm-pill pdf" href="${item.pdf_url}" target="_blank" rel="noopener">PDF</a>`
+          : "";
+        const doiLink = item.doi
+          ? `<a class="wm-pill" href="https://doi.org/${item.doi}" target="_blank" rel="noopener">DOI: ${item.doi}</a>`
+          : "";
+        return `
+          <article class="wm-item">
+            <div class="wm-meta">
+              <span class="wm-badge">${item.status || "Working Manuscript"}</span>
+              ${item.date} &bull; ${item.domain} &bull; Solver: ${item.solver}
+            </div>
+            <div class="wm-title">
+              <a href="${item.html_url}" target="_blank" rel="noopener">${item.title}</a>
+            </div>
+            <div class="wm-authors">${item.authors}</div>
+            <p class="wm-abstract">${item.abstract}</p>
+            <div class="wm-links">
+              <a class="wm-pill primary" href="${item.html_url}" target="_blank" rel="noopener">HTML Reader &amp; Peer Review</a>
+              ${pdfLink}
+              <a class="wm-pill" href="${item.code_url}" target="_blank" rel="noopener">Code &amp; Data (${item.license})</a>
+              ${doiLink}
+            </div>
+          </article>
+        `;
+      }).join("");
+    } catch (err) {
+      container.innerHTML = `
+        <div class="wm-item">
+          <div class="wm-meta"><span class="wm-badge">Working Manuscript</span> PhotonArxiv Open Repository</div>
+          <div class="wm-title">
+            <a href="https://haimabati-dey.github.io/photonarxiv/" target="_blank" rel="noopener">
+              Browse All Working Manuscripts &amp; FDTD Benchmarks on PhotonArxiv
+            </a>
+          </div>
+          <p class="wm-abstract">
+            Live manuscript metadata syncs automatically from <code>haimabati-dey.github.io/photonarxiv</code> once GitHub Pages is enabled.
+          </p>
+        </div>
+      `;
+    }
+  })();
+</script>
+
+</body>
+</html>

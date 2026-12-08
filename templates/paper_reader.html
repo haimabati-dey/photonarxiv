@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} &mdash; PhotonArxiv</title>
+  <meta name="citation_title" content="{{TITLE}}" />
+  <meta name="citation_publication_date" content="{{DATE}}" />
+  {{META_AUTHORS}}
+  {{META_PDF}}
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem 1.5rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .brand span { color: #60a5fa; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.92rem;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    main {
+      max-width: 1040px;
+      margin: 1.75rem auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 1.5rem;
+    }
+    @media (max-width: 840px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .arxiv-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+    }
+    h1 {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 1.65rem;
+      line-height: 1.28;
+    }
+    .authors {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .authors a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .authors a:hover { text-decoration: underline; }
+    .orcid-badge {
+      display: inline-block;
+      background: #a6ce39;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .abstract-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .abstract-box h2 {
+      margin: 0 0 0.4rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      font-size: 0.88rem;
+    }
+    .meta-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-list li:last-child { border-bottom: none; }
+    .meta-label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    pre.bibtex {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+    }
+    .readme-body h1, .readme-body h2, .readme-body h3 { margin-top: 1.25rem; }
+    .readme-body pre {
+      background: #f1f5f9;
+      padding: 0.85rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .readme-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html">Photon<span>Arxiv</span></a>
+      <nav class="nav-links">
+        <a href="../../index.html">Catalog</a>
+        <a href="https://haimabati-dey.github.io/publications.html" target="_blank" rel="noopener">Author Homepage</a>
+        <a href="{{REPO_URL}}/issues/new?template=submission.yml" target="_blank" rel="noopener">Submit Artifact</a>
+        <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div>
+      <article class="card">
+        <div class="arxiv-id">PhotonArxiv:{{SLUG}} &bull; {{DOMAIN}}</div>
+        <span class="status-pill">{{STATUS}}</span>
+        <h1>{{TITLE}}</h1>
+        <div class="authors">{{AUTHORS_HTML}}</div>
+
+        <div class="abstract-box">
+          <h2>Abstract</h2>
+          <p style="margin:0;">{{ABSTRACT}}</p>
+        </div>
+
+        <div class="tags">{{KEYWORDS_HTML}}</div>
+      </article>
+
+      {{PDF_SECTION}}
+
+      <section class="card readme-body">
+        <h2 style="margin-top:0;">Simulation Documentation &amp; Reproduction Notes</h2>
+        {{README_HTML}}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0;">BibTeX Citation</h2>
+        <pre class="bibtex">{{BIBTEX}}</pre>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0;">Open Community Peer Review &amp; Discussion</h2>
+        <p style="font-size:0.9rem; color:var(--muted);">
+          Reviewers and readers can leave structured feedback below (powered by GitHub Discussions / Giscus) or open a formal
+          <a href="{{REPO_URL}}/issues/new?template=peer_review.yml" target="_blank" rel="noopener">Peer Review Issue</a>.
+        </p>
+        <div class="giscus"></div>
+        <script src="https://giscus.app/client.js"
+                data-repo="{{GITHUB_REPOSITORY}}"
+                data-repo-id="REPLACE_WITH_GISCUS_REPO_ID"
+                data-category="General"
+                data-category-id="REPLACE_WITH_GISCUS_CATEGORY_ID"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="top"
+                data-theme="light"
+                data-lang="en"
+                crossorigin="anonymous"
+                async>
+        </script>
+      </section>
+    </div>
+
+    <aside>
+      <div class="card">
+        <strong style="font-size:0.95rem;">Access &amp; Artifacts</strong>
+        <div style="margin-top:0.8rem;">
+          {{PDF_BUTTON}}
+          <a class="btn btn-secondary" href="{{REPO_URL}}/tree/main/submissions/{{SLUG}}" target="_blank" rel="noopener">Browse Code &amp; Data on GitHub</a>
+          <a class="btn btn-secondary" href="{{REPO_URL}}/issues/new?template=peer_review.yml" target="_blank" rel="noopener">Submit Formal Peer Review</a>
+          <a class="btn btn-secondary" href="https://haimabati-dey.github.io/publications.html" target="_blank" rel="noopener">Back to Publications</a>
+        </div>
+
+        <ul class="meta-list">
+          <li>
+            <span class="meta-label">Status</span>
+            {{STATUS}}
+          </li>
+          <li>
+            <span class="meta-label">Published Date</span>
+            {{DATE}}
+          </li>
+          <li>
+            <span class="meta-label">Domain</span>
+            {{DOMAIN}}
+          </li>
+          <li>
+            <span class="meta-label">Solver / Method</span>
+            {{SOLVER}}
+          </li>
+          <li>
+            <span class="meta-label">License</span>
+            {{LICENSE}}
+          </li>
+          <li>
+            <span class="meta-label">Zenodo DOI</span>
+            {{DOI_HTML}}
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
